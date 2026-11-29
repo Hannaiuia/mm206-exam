@@ -115,7 +115,7 @@ export async function getShippingMethods(){
 export async function sendOrder(order){
     const url = `https://sukkergris.onrender.com/webshop/orders?key=${groupkey}`;
 
-    const model = new OrderModel(order)
+    const model = new OrderModel(order); 
 
     const cfg = {
         method: "POST",
@@ -135,16 +135,9 @@ export async function sendOrder(order){
     }
 }
 //----------------------------------------------------
-export async function createUser(newUser){
+export async function createUser(formData){
     const url = `https://sukkergris.onrender.com/users?key=${groupkey}`; 
 
-    const formData = new FormData();
-
-    for(let label in newUser){
-        if(newUser[label] !== undefined && newUser[label] !== ""){
-            formData.append(label, newUser[label]);
-        }
-    } 
     const cfg = {
         method: "POST",
         body: formData
