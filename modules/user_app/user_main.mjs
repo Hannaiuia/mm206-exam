@@ -241,7 +241,15 @@ checkoutView.addEventListener("placeOrderClick", async function(evt){
 //-----------------------------------------------------------------
 createUserView.addEventListener("makeUserClick", async function (evt){
     const newUser = evt.userData; 
-    const response = await createUser(newUser); 
+    const formData = new FormData();
+
+    for(let label in newUser){
+        if(newUser[label] !== undefined && newUser[label] !== ""){
+            formData.append(label, newUser[label]);
+        }
+    }
+
+    const response = await createUser(formData); 
 
     if(!response){return}
 
