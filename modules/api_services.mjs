@@ -183,19 +183,13 @@ export async function loginUser(user){
     }
 }
 //------------------------------------------------------------
-export async function addComment(reviewData){
+export async function addComment(authorization, reviewData){
     const url = `https://sukkergris.onrender.com/webshop/comments?key=${groupkey}`; 
-
-    const stored = JSON.parse(sessionStorage.getItem("userLogin"));
-    if(!stored){
-        return null;
-    }
-    const token = stored.logindata.token;
 
     const cfg ={
         method: "POST", 
         headers: {
-            "authorization": token,
+            authorization,  
             "content-type": "application/json"
         },
         body: JSON.stringify(reviewData)

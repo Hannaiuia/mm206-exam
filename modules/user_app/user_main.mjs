@@ -143,14 +143,16 @@ detailView.addEventListener(`buyProdClick`, function(evt){
 //-------------------------------------------------------------
 detailView.addEventListener(`submitReviewClick`, async function(evt){
     const newReview = evt.reviewData; 
-    const response = await addComment(newReview); 
 
+    const userInfo = JSON.parse(sessionStorage.getItem("userLogin")); 
+    const token = userInfo.logindata.token; 
+
+    const response = await addComment(token, newReview); 
     if(!response){return}; 
 
     showMessage("Your review has been submitted!"); 
 
     const product = await getIndividualProduct(newReview.product_id); 
-    let userInfo = JSON.parse(sessionStorage.getItem("userLogin")); 
     detailView.refresh(product[0], userInfo); 
 }); 
 
