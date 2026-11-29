@@ -60,7 +60,7 @@ export function formatStock(product, quantity){
         return "You have ordered more than we have in stock.The item will therfor arrive at " + delivery ;
 
     }else if(quantity == undefined){
-    return "Stock: " + product.stock;
+        return "Stock: " + product.stock;
     
     }else{
         return " "; 

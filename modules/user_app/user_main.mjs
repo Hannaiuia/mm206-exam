@@ -62,7 +62,7 @@ btnSearch.addEventListener(`click`, async function(evt){
     const finalInput = searchInput.toLowerCase(); 
     const products = await searchProducts(finalInput); 
 
-    if(finalInput.length == 0){
+    if(finalInput.length === 0){
         return; 
     }
 
@@ -71,7 +71,7 @@ btnSearch.addEventListener(`click`, async function(evt){
 
     myInput.value = "";
 
-    if(products.length == 0){
+    if(products.length === 0){
         wrongSearch.innerHTML = "Your search did not match any products"; 
     }
 }); 
@@ -93,13 +93,13 @@ btnHome.addEventListener(`click`, function(evt){
 //------------------------------------------------------
 btnCreateUser.addEventListener(`click`, function(evt){
     createUserView.refresh(); 
-    navigateTo("create-user-view"); 
+    navigateTo("create-user-view", true); 
 })
 
 //------------------------------------------------------
 btnLogin.addEventListener(`click`, function(evt){
     loginView.refresh(); 
-    navigateTo("login-view"); 
+    navigateTo("login-view", true); 
 })
 
 //----------------------------------------------
@@ -115,7 +115,7 @@ prodView.addEventListener(`productClick`, async function(evt){
     const productsId = evt.productData.id; 
     const product = await getIndividualProduct(productsId); 
 
-    let userInfo = JSON.parse(sessionStorage.getItem("userLogin")) || null; 
+    let userInfo = JSON.parse(sessionStorage.getItem("userLogin")); 
     detailView.refresh(product[0], userInfo); 
     navigateTo("detail-view", true); 
 });
@@ -164,7 +164,7 @@ cartView.addEventListener(`checkoutClick`, async function(evt){
         const shippingMethod =  await getShippingMethods();
         const cartTotal = calculateTotalPrice(cart); 
 
-        let userInfo = JSON.parse(sessionStorage.getItem("userLogin")) || null; 
+        let userInfo = JSON.parse(sessionStorage.getItem("userLogin")); 
         checkoutView.refresh(shippingMethod, cartTotal, userInfo); 
         navigateTo("checkout-view", true);   
     }
@@ -183,7 +183,7 @@ cartView.addEventListener(`deleteProdClick`, function(evt){
 
 //---------------------------------------------------------
 cartView.addEventListener(`emptyCartClick`, function(evt){
-let cart =  JSON.parse(localStorage.getItem("productsInCart")) || []; 
+    let cart =  JSON.parse(localStorage.getItem("productsInCart")) || []; 
 
     if (cart.length === 0){
         showMessage("A product has to be added to empty cart"); 

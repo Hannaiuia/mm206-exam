@@ -104,7 +104,7 @@ export class DetailView extends HTMLElement{
             this.dispatchEvent(buyProduct); 
         })
 
-        if(userInfo !== null ){
+        if(userInfo){
             const reviewForm = document.createElement("form"); 
             reviewForm.innerHTML = `
                 <hr>
@@ -137,7 +137,8 @@ export class DetailView extends HTMLElement{
             return `<span class="oldPrice"> Original price:  ${data.price} kr </span><br> New price: ${priceForProduct(data)} kr`; 
         }else{
             return "Price: " + priceForProduct(data) +  " kr "; 
-        }}
+        }
+    }
 
     //-----------------------------------------------------------
     formatSale(data){
@@ -170,7 +171,7 @@ export class DetailView extends HTMLElement{
             review.reviewData = reviewData; 
 
             this.dispatchEvent(review); 
-            });
+        });
     }
 }
 
@@ -190,8 +191,8 @@ export class CartView extends HTMLElement{
             <h1>Shopping Cart</h1>
         `; 
         
-        const checkOutBtn = this.checkoutButton(data); 
-        const emptyCartBtn = this.emptyCart(data);  
+        const checkOutBtn = this.checkoutButton(); 
+        const emptyCartBtn = this.emptyCart();  
 
         for(let value of data) {
             const product = value.product; 
@@ -356,7 +357,7 @@ export class CheckoutView extends HTMLElement{
 
             <h2 id="orderTotal"></h2>
 
-            <input type="submit" value="Place order" ;>
+            <input type="submit" value="Place order">
         `;
 
         this.placeOrderButton(form);
@@ -439,7 +440,6 @@ export class ConfirmationView extends HTMLElement{
     }
     //------------------------------------------------------
     refresh(order, response, shippingMethod, totalWithShipping){
-        if(!order) {return}
         this.shadow.innerHTML = ""; 
 
         this.shadow.innerHTML = `
@@ -485,7 +485,7 @@ export class ConfirmationView extends HTMLElement{
     }
 
     //---------------------------------------------------------------------
-       calculateShippingDate(order){
+    calculateShippingDate(order){
         let shippingDate = new Date(); 
 
         for (let value of order.content){
@@ -537,7 +537,7 @@ export class CreateUserView extends HTMLElement{
 
             <label for="customerPicture">Picture: </label>
             <input type="file" id="customerPicture" accept="image/png, image/jpeg"> 
-            <br></br>
+            <br>
 
             <label for="customerUserName">Username: </label>
             <input type="email" id="customerUserName" required><br>
