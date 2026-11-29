@@ -35,8 +35,8 @@ export async function getAllProducts() {
         //convert from server-data to app model-data
         const model = new ProductArrayModel(dataFromServer); 
         return model.data; 
-
-       } catch (error){
+        
+    }catch (error){
         errorHandler(error); 
         return []; 
     }
@@ -152,7 +152,6 @@ export async function createUser(newUser){
 
     try {
         const data = await sendRequest(url, cfg);
-        //const model = new NewUserModel(data); 
         return data;
 
     } catch (error) {
