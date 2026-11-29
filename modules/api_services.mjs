@@ -115,7 +115,7 @@ export async function getShippingMethods(){
 export async function sendOrder(order){
     const url = `https://sukkergris.onrender.com/webshop/orders?key=${groupkey}`;
 
-    const model = new OrderModel(order)
+    const model = new OrderModel(order); 
 
     const cfg = {
         method: "POST",
